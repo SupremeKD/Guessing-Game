@@ -1,0 +1,42 @@
+''' 
+Kaleb DeLaughter-Fowler 
+CIS 261 
+Guessing Game Lab Week 2
+'''
+
+import random
+def display_heading():
+    print("Guess the number!")
+
+
+def play_game(limit,target, count=1 ):
+    guess = int(input(f"Your Guess: "))
+    
+    if guess == target:
+        plural = "try" if count == 1 else "tries"
+        print(f"You guessed it in {count} {plural}!")
+    elif guess < target:
+        print("Too low!")
+        play_game(limit, target, count + 1)
+    else:
+        print("Too high!")
+        play_game(limit, target, count + 1) 
+
+def main():
+    display_heading()
+
+    play_again = "y" 
+
+    while play_again.lower() == "y":
+        limit = int(input("Enter the upper limit for the range: "))
+    
+        target = random.randint(1, limit)
+        print(f"\nI'm thinking of a number between 1 and {limit}...")
+    
+        play_game(limit, target)
+
+        play_again = input("Would you like to play again? (y/n) ")
+
+    print("Bye!")
+
+main()
